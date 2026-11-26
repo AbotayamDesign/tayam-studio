@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تيام ستوديو | فيديوهات إعلانية لمحلك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0f4c5c;--teal2:#14647a;--orange:#e36414;--bg:#faf7f2;--ink:#1d2b32;--muted:#5d6f78;--card:#ffffff;--line:#e7e0d6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--teal);color:#fff;padding:14px 0;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:800;letter-spacing:.5px}
+.logo span{color:#ffb37a}
+header nav{display:flex;gap:16px}
+header nav a{color:#dceef2;text-decoration:none;font-size:14.5px;font-weight:500}
+header nav a:hover{color:#fff}
+.hero{padding:44px 0 30px;text-align:center}
+.hero .badge{display:inline-block;background:#fde9d9;color:var(--orange);font-weight:700;font-size:14px;padding:6px 16px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:32px;font-weight:800;line-height:1.4;margin-bottom:10px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{color:var(--muted);font-size:17px;max-width:520px;margin:0 auto 22px}
+.hero img{width:100%;max-width:520px;border-radius:18px;box-shadow:0 10px 30px rgba(15,76,92,.14)}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:17px;padding:13px 34px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:#c95310}
+.btn:disabled{opacity:.6;cursor:default}
+.btn2{display:inline-block;background:var(--teal);color:#fff;font-weight:700;font-size:15px;padding:10px 24px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn2:hover{background:var(--teal2)}
+section{padding:34px 0}
+h2{font-size:24px;font-weight:800;margin-bottom:8px;text-align:center}
+.sub{color:var(--muted);text-align:center;font-size:15.5px;margin-bottom:22px}
+.steps{display:grid;gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.step .n{background:var(--teal);color:#fff;font-weight:800;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step h3{font-size:16.5px;font-weight:700;margin-bottom:2px}
+.step p{color:var(--muted);font-size:14.5px}
+.videos{display:grid;gap:20px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.vcard video{width:100%;max-width:300px;border-radius:12px;background:#000}
+.vcard h3{font-size:17px;font-weight:700;margin-top:10px}
+.vcard p{color:var(--muted);font-size:14px}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+form,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px}
+.field{margin-bottom:18px}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+label small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=tel],textarea,select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:15.5px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--teal2)}
+textarea{resize:vertical;min-height:74px}
+.radios{display:flex;flex-direction:column;gap:8px}
+.radios label{display:flex;align-items:center;gap:9px;font-weight:500;font-size:15px;background:#f4f1ec;border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer}
+.radios input{accent-color:var(--teal)}
+.err{color:#c0392b;font-size:13.5px;margin-top:4px;display:none}
+form .btn{width:100%;font-size:18px;margin-top:4px}
+footer{background:var(--teal);color:#cfe6ec;text-align:center;padding:22px 0;font-size:14px;margin-top:20px}
+footer b{color:#fff}
+@media(min-width:640px){.videos{grid-template-columns:1fr 1fr}.hero h1{font-size:38px}}
+
+.confirm{display:none;text-align:center;background:#e8f4ea;border:1px solid #bfe0c6;border-radius:18px;padding:26px 18px}
+.confirm .big{font-size:22px;font-weight:800;color:#20603a;margin-bottom:6px}
+.confirm .code{display:inline-block;background:#fff;border:2px dashed #20603a;border-radius:12px;font-size:30px;font-weight:800;letter-spacing:3px;padding:8px 26px;margin:12px 0;color:var(--teal)}
+.confirm p{color:#2c6e49;font-size:15px;margin:4px 0}
+.statusbox{display:none;margin-top:14px;background:#f4f8fa;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.statusbox .st{font-weight:800;font-size:18px;color:var(--teal)}
+.statusbox p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.badge2{display:inline-block;background:#fde9d9;color:var(--orange);font-size:12.5px;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:6px}
+.photos-prev{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.photos-prev img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.mycard{background:#f4f8fa;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mycard .t{font-weight:700}
+.mycard .s{font-size:13.5px;color:var(--muted)}
+.mycard .ok{color:#20603a;font-weight:700;font-size:13.5px}
+details.genbox{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+details.genbox summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:15.5px;text-align:center}
+.progress{display:none;margin-top:16px}
+.pbar{height:10px;background:#eee6db;border-radius:99px;overflow:hidden}
+.pbar>div{height:100%;width:0%;background:var(--orange);border-radius:99px;transition:width .4s}
+.pstage{text-align:center;color:var(--muted);font-size:14.5px;margin-top:8px}
+.result{display:none;margin-top:16px;text-align:center}
+.result video{width:100%;max-width:300px;border-radius:12px;background:#000}
+.limit-note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+.gen-err{display:none;color:#c0392b;font-size:14px;text-align:center;margin-top:10px;background:#fdecea;border:1px solid #f5c6c0;border-radius:10px;padding:10px}
+#gisbtn{display:flex;justify-content:center;margin:10px 0}
+.signedin{text-align:center;color:#20603a;font-size:14px;margin:10px 0}
+.signout{display:inline-block;margin-right:8px;padding:4px 14px;border:1px solid #c9b8ac;border-radius:999px;background:#fff;color:#8a4b3a;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.signout:hover{background:#faf3ee}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">تيام ستوديو<span>.</span></div>
+<nav><a href="#request">اطلب فيديو</a><a href="#track">تتبع طلبك</a><a href="#myvideos">فيديوهاتي</a></nav></div></header>
+
+<div class="hero wrap">
+  <div class="badge">اطلب فيديو إعلاني لمحلك</div>
+  <h1>فيديو إعلاني لمحلك<br><em>بصورك وكلماتك وصوت مصري</em></h1>
+  <p>ابعت طلبك من الموقع، وإحنا نصنعهولك وترجع تحمّله من هنا. من غير واتساب ولا تعقيد.</p>
+  <img src="hero.png" alt="صورة مولّدة بالذكاء الاصطناعي لمنتجات تجميل"><p class="note" style="margin-top:6px">صورة مولّدة بالذكاء الاصطناعي، للتوضيح فقط</p>
+  <div style="margin-top:20px"><a class="btn" href="#request">قدّم طلبك دلوقتي</a></div>
+</div>
+
+<section class="wrap">
+  <h2>بيشتغل إزاي؟</h2>
+  <p class="sub">تلات خطوات وخلاص</p>
+  <div class="steps">
+    <div class="step"><div class="n">١</div><div><h3>املأ فورم الطلب</h3><p>اسم محلك، بيبيع إيه، فكرتك، وصور منتجاتك (اختياري). ممكن تسجل دخولك بجوجل عشان طلباتك تتربط بحسابك.</p></div></div>
+    <div class="step"><div class="n">٢</div><div><h3>خد كود الطلب</h3><p>أول ما تقدّم الطلب هيوصلك كود زي T-K7M2Q9XR4A، ومعاه المدة المتوقعة للتنفيذ. احفظ الكود كويس.</p></div></div>
+    <div class="step"><div class="n">٣</div><div><h3>تابع وحمّل من الموقع</h3><p>ارجع في أي وقت لصفحة «تتبع طلبك» بالكود، أو «فيديوهاتي» لو سجلت دخولك، وحمّل الفيديو أول ما يجهز.</p></div></div>
+  </div>
+</section>
+
+<section class="wrap" id="request">
+  <h2>قدّم طلبك</h2>
+  <p class="sub">فيديو من ٣٠ لـ ٤٥ ثانية، بصوت تعليق مصري، وبنحترم منتجك: بنحسّن الخلفية والإضاءة بس، والمنتج نفسه زي ما هو بالظبط</p>
+
+  <div id="gisbtn"></div>
+  <div class="signedin" id="signedin" style="display:none"></div>
+
+  <form id="rf" novalidate>
+    <div class="field"><label for="rbrand">اسم المحل أو البراند *</label><input type="text" id="rbrand" placeholder="مثال: قهوة لوكا"><div class="err" id="e-rbrand">اكتب اسم المحل</div></div>
+    <div class="field"><label for="rcat">النشاط *</label>
+      <select id="rcat">
+        <option value="قهوة وكافيه">قهوة وكافيه</option>
+        <option value="مطعم أو أكل">مطعم أو أكل</option>
+        <option value="سوبرماركت">سوبرماركت</option>
+        <option value="منتجات منزلية">منتجات منزلية</option>
+        <option value="ملابس">ملابس</option>
+        <option value="كوزمتكس وعناية">كوزمتكس وعناية</option>
+        <option value="كوافير وحلاقة">كوافير وحلاقة</option>
+        <option value="أخرى">حاجة تانية</option>
+      </select></div>
+    <div class="field"><label for="ridea">فكرة الفيديو *</label><textarea id="ridea" placeholder="مثال: عايز أعلن عن عرض: القهوة المفضلة بـ 125 جنيه، واختار نكهتك"></textarea><div class="err" id="e-ridea">اكتب فكرة الفيديو ولو باختصار</div></div>
+    <div class="field"><label>صور المنتجات <small>(اختياري - حد أقصى ٦ صور - يُفضّل ترفع صور منتجاتك)</small></label>
+      <input type="file" id="rphotos" accept="image/*" multiple style="font-size:14px">
+      <div class="photos-prev" id="pprev"></div>
+      <p class="note" style="text-align:right">لو مرفعتش صور هنجهز لك صور مناسبة. الصور بتتبعت مع الطلب وبتتخزن عندنا بس عشان تنفيذ الفيديو.</p></div>
+    <div class="field"><label>مدة الفيديو *</label>
+      <div class="radios" style="flex-direction:row;gap:10px">
+        <label style="flex:1"><input type="radio" name="rlength" value="30" checked> ٣٠ ثانية</label>
+        <label style="flex:1"><input type="radio" name="rlength" value="45"> ٤٥ ثانية</label>
+      </div></div>
+    <div class="field"><label>صوت التعليق *</label>
+      <div class="radios" style="flex-direction:row;gap:10px">
+        <label style="flex:1"><input type="radio" name="rvoice" value="female" checked> صوت ٨ (نسائي)</label>
+        <label style="flex:1"><input type="radio" name="rvoice" value="male"> صوت ٧ (رجالي)</label>
+      </div></div>
+    <div class="field"><label for="rphone">تليفون <small>(اختياري - لو احتجنا نكلمك بخصوص الطلب)</small></label><input type="tel" id="rphone" placeholder="01xxxxxxxxx" dir="rtl"></div>
+    <button class="btn" type="submit" id="rbtn">تقديم طلب</button>
+    <div class="gen-err" id="rerr"></div>
+  </form>
+
+  <div class="confirm" id="confirm">
+    <div class="badge2">تم استلام الطلب</div>
+    <div class="big">طلبك وصلنا</div>
+    <p>كود طلبك هو:</p>
+    <div class="code" id="ccode"></div>
+    <p>المدة المتوقعة للتنفيذ: <b id="ceta"></b></p>
+    <p style="font-size:13.5px">احفظ الكود ده. تقدر تتابع حالة الطلب وتحمّل الفيديو من صفحة «تتبع طلبك» في أي وقت.</p>
+    <div style="margin-top:14px"><a class="btn2" href="#track">تتبع طلبك</a></div>
+  </div>
+</section>
+
+<section class="wrap" id="track">
+  <h2>تتبع طلبك</h2>
+  <p class="sub">اكتب كود الطلب اللي وصلك بعد التقديم</p>
+  <form id="tf" novalidate>
+    <div class="field"><label for="tcode">كود الطلب</label><input type="text" id="tcode" placeholder="T-K7M2Q9XR4A" style="text-align:center;font-weight:700;letter-spacing:2px" dir="ltr"></div>
+    <button class="btn" type="submit" id="tbtn">استعلام</button>
+    <div class="gen-err" id="terr"></div>
+  </form>
+  <div class="statusbox" id="sbox">
+    <div class="st" id="sst"></div>
+    <p id="smsg"></p>
+    <div style="margin-top:10px;display:none" id="sdl"><a class="btn" id="sdla" target="_blank" rel="noopener">حمّل الفيديو</a></div>
+  </div>
+  <div id="mycodes" style="margin-top:16px"></div>
+</section>
+
+<section class="wrap" id="myvideos">
+  <h2>فيديوهاتي</h2>
+  <p class="sub">سجل دخولك بحساب جوجل عشان تشوف كل طلباتك وفيديوهاتك في مكان واحد</p>
+  <div class="card" style="text-align:center">
+    <div id="gisbtn2" style="display:flex;justify-content:center"></div>
+    <div class="signedin" id="signedin2" style="display:none"></div>
+    <div id="mvlist"></div>
+    <p class="note" id="mvnote" style="display:none">مفيش طلبات مربوطة بالحساب ده لسه. لما تقدّم طلب وأنت مسجل دخولك، هيظهر هنا.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>نماذج من شغلنا</h2>
+  <p class="sub">دي أمثلة بمحتوى تجريبي عشان تشوف شكل الفيديو</p>
+  <div class="videos">
+    <div class="vcard"><video controls playsinline preload="none" poster="poster-luca.png"><source src="luca.mp4" type="video/mp4"></video><h3>عينة ١</h3><p>معاينة بالرسم - فيديو ١٢ ثانية</p></div>
+    <div class="vcard"><video controls playsinline preload="none" poster="poster-amy.png"><source src="amy.mp4" type="video/mp4"></video><h3>عينة ٢</h3><p>كوزمتكس - فيديو ١٥ ثانية - صور مولّدة بالذكاء الاصطناعي</p></div>
+  </div>
+  <p class="note">النماذج دي بمحتوى متخيل للتوضيح بس، والصور فيها مولّدة بالذكاء الاصطناعي.</p>
+</section>
+
+
+
+<footer><b>تيام ستوديو</b> · فيديوهات إعلانية بسيطة للمحلات · التسليم من الموقع مباشرة</footer>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<script>
+var PROXY='https://script.google.com/macros/s/AKfycbw3jj31xL4VH7wYZxImh9C0plzuTQ3jmf0hIJ-qcQoSgGzSK9lzkvUPLWwXW9sB-n3-GA/exec';
+var GIS_CLIENT_ID='225217920456-qoe8nkn3fv20e8sisoiu3ah43rc484o3.apps.googleusercontent.com';
+var ar={'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
+function arNum(s){return String(s).replace(/[0-9]/g,function(d){return ar[d]})}
+function post(p){return fetch(PROXY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)}).then(function(r){return r.json()})}
+
+/* ---- sign-in (Google Identity Services) ---- */
+var idToken=null,authEmail='';
+function authSave(t){try{var pl=JSON.parse(atob(t.split('.')[1]));localStorage.setItem('tayam_auth',JSON.stringify({t:t,exp:pl.exp||0,email:pl.email||''}))}catch(e){}}
+function authLoad(){try{var a=JSON.parse(localStorage.getItem('tayam_auth')||'null');if(a&&a.t&&(a.exp*1000)>Date.now()+60000){idToken=a.t;authEmail=a.email||'';return true}}catch(e){}return false}
+function authClear(){try{localStorage.removeItem('tayam_auth')}catch(e){}idToken=null;authEmail=''}
+function showSignedIn(){
+  var s1=document.getElementById('signedin'),s2=document.getElementById('signedin2');
+  if(s1){s1.style.display='block';s1.innerHTML='مسجل دخولك كـ <b>'+esc(authEmail)+'</b> — طلبك هيظهر في صفحة فيديوهاتي <button type="button" class="signout" onclick="signOut()">تسجيل خروج</button>'}
+  if(s2){s2.style.display='block';s2.innerHTML='مسجل دخولك كـ <b>'+esc(authEmail)+'</b> <button type="button" class="signout" onclick="signOut()">تسجيل خروج</button>'}
+  var g1=document.getElementById('gisbtn');if(g1)g1.style.display='none';
+  var g2=document.getElementById('gisbtn2');if(g2)g2.style.display='none';
+}
+function showSignedOut(){
+  var s1=document.getElementById('signedin'),s2=document.getElementById('signedin2');
+  if(s1)s1.style.display='none';
+  if(s2)s2.style.display='none';
+  var g1=document.getElementById('gisbtn');if(g1)g1.style.display='flex';
+  var g2=document.getElementById('gisbtn2');if(g2)g2.style.display='flex';
+  var l=document.getElementById('mvlist');if(l)l.innerHTML='';
+  var n=document.getElementById('mvnote');if(n)n.style.display='none';
+}
+function signOut(){
+  authClear();
+  try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect()}catch(e){}
+  showSignedOut();
+}
+function onGis(resp){
+  idToken=resp.credential;
+  try{var pl=JSON.parse(atob(idToken.split('.')[1]));authEmail=pl.email||''}catch(e){}
+  authSave(idToken);
+  showSignedIn();
+  loadMyVideos();
+}
+function initGis(){
+  if(!window.google||!google.accounts||!google.accounts.id){setTimeout(initGis,600);return}
+  google.accounts.id.initialize({client_id:GIS_CLIENT_ID,callback:onGis});
+  google.accounts.id.renderButton(document.getElementById('gisbtn'),{theme:'outline',size:'large',text:'signin_with',shape:'pill',locale:'ar'});
+  google.accounts.id.renderButton(document.getElementById('gisbtn2'),{theme:'outline',size:'large',text:'signin_with',shape:'pill',locale:'ar'});
+  if(authLoad()){showSignedIn();loadMyVideos()}
+}
+initGis();
+
+/* ---- my videos ---- */
+function loadMyVideos(){
+  if(!idToken)return;
+  post({kind:'myvideos',idToken:idToken}).then(function(r){
+    var list=document.getElementById('mvlist');
+    if(r.error){if(r.error==='auth'){authClear();showSignedOut()}return}
+    if(!r.orders||!r.orders.length){document.getElementById('mvnote').style.display='block';return}
+    document.getElementById('mvnote').style.display='none';
+    list.innerHTML='';
+    r.orders.forEach(function(o){
+      var d=document.createElement('div');d.className='mycard';
+      var st=o.status==='ready'?'جاهز للتحميل':'جاري العمل عليه';
+      var right=o.status==='ready'&&o.video_url?'<a class="btn2" target="_blank" rel="noopener" href="'+o.video_url+'">حمّل</a>':'<span class="s">'+st+'</span>';
+      d.innerHTML='<div><div class="t">'+esc(o.brand)+' <span class="s">'+esc(o.code)+'</span></div><div class="'+(o.status==='ready'?'ok':'s')+'">'+st+'</div></div>'+right;
+      list.appendChild(d);
+    });
+  }).catch(function(){});
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* ---- request form ---- */
+var photoData=[];
+document.getElementById('rphotos').addEventListener('change',function(ev){
+  var files=[].slice.call(ev.target.files).slice(0,6);
+  photoData=[];
+  var prev=document.getElementById('pprev');prev.innerHTML='';
+  files.forEach(function(f){
+    var rd=new FileReader();
+    rd.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var max=1280,w=img.width,h=img.height;
+        if(Math.max(w,h)>max){var k=max/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        var url=c.toDataURL('image/jpeg',0.82);
+        photoData.push({data:url.split(',')[1],mime:'image/jpeg'});
+        var im=document.createElement('img');im.src=url;prev.appendChild(im);
+      };
+      img.src=rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+});
+function show(id,bad){document.getElementById(id).style.display=bad?'block':'none'}
+document.getElementById('rf').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var brand=document.getElementById('rbrand').value.trim();
+  var idea=document.getElementById('ridea').value.trim();
+  var ok=true;
+  show('e-rbrand',!brand);if(!brand)ok=false;
+  show('e-ridea',!idea);if(!idea)ok=false;
+  if(!ok)return;
+  var btn=document.getElementById('rbtn');btn.disabled=true;btn.textContent='جاري إرسال الطلب…';
+  var err=document.getElementById('rerr');err.style.display='none';
+  var p={kind:'order',brand:brand,category:document.getElementById('rcat').value,idea:idea,
+    phone:document.getElementById('rphone').value.trim(),
+    length:document.querySelector('input[name=rlength]:checked').value,
+    voice:document.querySelector('input[name=rvoice]:checked').value,
+    photos:photoData};
+  if(idToken)p.idToken=idToken;
+  post(p).then(function(r){
+    btn.disabled=false;btn.textContent='تقديم طلب';
+    if(r.error){err.style.display='block';err.textContent=r.message||'حصلت مشكلة. جرب تاني.';return}
+    document.getElementById('rf').style.display='none';
+    document.getElementById('gisbtn').style.display='none';
+    var si=document.getElementById('signedin');if(si)si.style.display='none';
+    document.getElementById('ccode').textContent=r.code;
+    document.getElementById('ceta').textContent=r.eta||'هنشتغل عليه في أقرب وقت';
+    document.getElementById('confirm').style.display='block';
+    document.getElementById('confirm').scrollIntoView({behavior:'smooth'});
+    saveCode(r.code,brand);
+  }).catch(function(){
+    btn.disabled=false;btn.textContent='تقديم طلب';
+    err.style.display='block';err.textContent='مشكلة في الاتصال. اتأكد من النت وجرب تاني.';
+  });
+});
+
+/* ---- guest codes on this device ---- */
+function saveCode(code,brand){
+  try{
+    var a=JSON.parse(localStorage.getItem('tayam_codes')||'[]');
+    a.unshift({code:code,brand:brand,at:new Date().toISOString()});
+    localStorage.setItem('tayam_codes',JSON.stringify(a.slice(0,20)));
+  }catch(e){}
+  renderCodes();
+}
+function renderCodes(){
+  var el=document.getElementById('mycodes');
+  try{
+    var a=JSON.parse(localStorage.getItem('tayam_codes')||'[]');
+    if(!a.length)return;
+    var h='<p class="sub" style="margin-bottom:8px">طلبات اتقدمت من الجهاز ده:</p>';
+    a.forEach(function(c){h+='<div class="mycard"><div class="t">'+esc(c.brand||'')+' <span class="s">'+esc(c.code)+'</span></div><button class="btn2" data-code="'+esc(c.code)+'" type="button">استعلام</button></div>'});
+    el.innerHTML=h;
+    el.querySelectorAll('button[data-code]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('tcode').value=b.getAttribute('data-code');document.getElementById('tf').dispatchEvent(new Event('submit'))})});
+  }catch(e){}
+}
+renderCodes();
+
+/* ---- tracker ---- */
+document.getElementById('tf').addEventListener('submit',function(ev){
+  if(ev.preventDefault)ev.preventDefault();
+  var code=document.getElementById('tcode').value.trim().toUpperCase();
+  var err=document.getElementById('terr');err.style.display='none';
+  document.getElementById('sbox').style.display='none';
+  if(!/^T-[A-Za-z0-9]{8,12}$/.test(code)){err.style.display='block';err.textContent='اكتب كود الطلب زي ما وصلك (مثال: T-K7M2Q9XR4A)';return}
+  var btn=document.getElementById('tbtn');btn.disabled=true;btn.textContent='بندور…';
+  post({kind:'status',code:code}).then(function(r){
+    btn.disabled=false;btn.textContent='استعلام';
+    if(r.error){err.style.display='block';err.textContent=r.message||'الكود مش موجود.';return}
+    var box=document.getElementById('sbox');box.style.display='block';
+    var dl=document.getElementById('sdl');
+    if(r.status==='ready'&&r.video_url){
+      document.getElementById('sst').textContent='فيديوك جاهز!';
+      document.getElementById('smsg').textContent='حمّله من الزرار تحت. لو عايز تعديل، قدّم طلب جديد واكتب في الفكرة إنه تعديل على '+r.code+'.';
+      dl.style.display='block';document.getElementById('sdla').href=r.video_url;
+    }else{
+      document.getElementById('sst').textContent='استلمنا طلبك';
+      document.getElementById('smsg').textContent='طلبك ('+r.code+' - '+r.brand+') اتسجل عندنا. هتلاقي الحالة هنا أول ما تتحدث.';
+      dl.style.display='none';
+    }
+  }).catch(function(){
+    btn.disabled=false;btn.textContent='استعلام';
+    err.style.display='block';err.textContent='مشكلة في الاتصال. جرب تاني.';
+  });
+});
+
+</script>
+</body>
+</html>
