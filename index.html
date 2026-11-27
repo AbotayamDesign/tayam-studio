@@ -134,7 +134,7 @@ details.genbox summary{cursor:pointer;font-weight:700;color:var(--teal);font-siz
     <div class="field"><label for="ridea">فكرة الفيديو *</label><textarea id="ridea" placeholder="مثال: أريد الإعلان عن عرض: قهوتك المفضلة بسعر 125 جنيهًا، واختر نكهتك"></textarea><div class="err" id="e-ridea">اكتب فكرة الفيديو ولو باختصار</div></div>
     <div class="field"><label>صور المنتجات <small>(اختياري - بحد أقصى ٦ صور - يُفضَّل رفع صور منتجاتك)</small></label>
       <input type="file" id="rphotos" accept="image/*" multiple style="font-size:14px">
-      <div class="photos-prev" id="pprev"></div>
+      <div class="photos-prev" id="pprev"></div><div id="pstat" style="display:none;font-size:14px;margin-top:6px"></div>
       <p class="note" style="text-align:right">إن لم ترفع صورًا فسنجهّز لك صورًا مناسبة. تُرسل الصور مع الطلب وتُخزَّن لدينا لتنفيذ الفيديو فقط.</p></div>
     <div class="field"><label>مدة الفيديو *</label>
       <div class="radios" style="flex-direction:row;gap:10px">
@@ -203,7 +203,7 @@ function dlUrl(u){var m=/[?&]id=([A-Za-z0-9_-]+)/.exec(u||'');if(m&&/google\.com
 var curVid='',curCode='';
 function setVideo(u,code){curVid=dlUrl(u);curCode=code;var v=document.getElementById('svid');var mm=/[?&]id=([A-Za-z0-9_-]+)/.exec(u||'');if(mm){var pu='https://drive.google.com/file/d/'+mm[1]+'/preview';if(v.getAttribute('data-src')!==pu){v.setAttribute('data-src',pu);v.src=pu;}}document.getElementById('ssavemsg').textContent=''}
 document.addEventListener('click',function(e){if(e.target&&e.target.id==='ssave'){var m=document.getElementById('ssavemsg');var a=document.createElement('a');a.href=curVid;a.download='tayam-'+curCode+'.mp4';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();m.textContent='بدأ التنزيل. قد يسألك المتصفح عن مكان الحفظ.'}});
-var MSA={kind:'طلب غير معروف',server:'حدثت مشكلة. حاول مرة أخرى.',order:'اسم المتجر مطلوب',cap:'بلغ هذا الجهاز الحد اليومي: ٥ طلبات. جرّب غدًا بعد منتصف الليل بتوقيت مصر.',capall:'بلغ الموقع حدّه اليومي من الطلبات. جرّب غدًا.',status:'هذا الكود غير موجود. تأكد منه وحاول مرة أخرى.',auth:'سجّل الدخول أولًا'};
+var MSA={kind:'طلب غير معروف',server:'حدثت مشكلة. حاول مرة أخرى.',order:'اسم المتجر مطلوب',cap:'بلغ هذا الجهاز الحد اليومي: ٥ طلبات. جرّب غدًا بعد منتصف الليل بتوقيت مصر.',toolong:'النص أطول من الحد المسموح. اختصره وأعد المحاولة.',capall:'بلغ الموقع حدّه اليومي من الطلبات. جرّب غدًا.',status:'هذا الكود غير موجود. تأكد منه وحاول مرة أخرى.',auth:'سجّل الدخول أولًا'};
 function post(p){return fetch(PROXY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)}).then(function(r){return r.json()}).then(function(r){if(r&&r.error){r.message=(r.error==='status'&&p.kind==='status'&&p.code&&String(p.code).length<8)?'اكتب كود الطلب':(MSA[r.error]||r.message)}return r})}
 
 /* ---- sign-in (Google Identity Services) ---- */
@@ -269,23 +269,39 @@ function loadMyVideos(){
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
 /* ---- request form ---- */
-var photoData=[];
+var photoData=[],photoPending=0,photoFailed=[];
+function photoStat(){
+  var s=document.getElementById('pstat');if(!s)return;
+  var t='',bad=false;
+  if(photoPending>0)t='جارٍ تجهيز الصور…';
+  else if(photoFailed.length){bad=true;t='تعذّر تجهيز '+photoFailed.length+' صورة ('+photoFailed.join('، ')+'). استخدم صور JPG أو PNG أو اختر صورًا أخرى.'}
+  else if(photoData.length)t='تم تجهيز '+photoData.length+' صورة.';
+  s.textContent=t;s.style.color=bad?'#b3261e':'#4a5a50';s.style.display=t?'block':'none';
+}
 document.getElementById('rphotos').addEventListener('change',function(ev){
-  var files=[].slice.call(ev.target.files).slice(0,6);
-  photoData=[];
+  var all=[].slice.call(ev.target.files),files=all.slice(0,6);
+  photoData=[];photoFailed=[];photoPending=files.length;
   var prev=document.getElementById('pprev');prev.innerHTML='';
+  if(all.length>6)photoFailed.push('الحد الأقصى ٦ صور');
+  photoStat();
   files.forEach(function(f){
+    function fail(){photoFailed.push(f.name||'صورة');photoPending--;photoStat()}
+    if(!/^image\//.test(f.type||'')||f.size>30*1024*1024){fail();return}
     var rd=new FileReader();
+    rd.onerror=fail;
     rd.onload=function(){
       var img=new Image();
+      img.onerror=fail;
       img.onload=function(){
         var max=1280,w=img.width,h=img.height;
         if(Math.max(w,h)>max){var k=max/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
         var c=document.createElement('canvas');c.width=w;c.height=h;
         c.getContext('2d').drawImage(img,0,0,w,h);
-        var url=c.toDataURL('image/jpeg',0.82);
-        photoData.push({data:url.split(',')[1],mime:'image/jpeg'});
+        var url=c.toDataURL('image/jpeg',0.82),d=url.split(',')[1];
+        if(d.length>2900000){fail();return}
+        photoData.push({data:d,mime:'image/jpeg'});
         var im=document.createElement('img');im.src=url;prev.appendChild(im);
+        photoPending--;photoStat();
       };
       img.src=rd.result;
     };
@@ -293,6 +309,7 @@ document.getElementById('rphotos').addEventListener('change',function(ev){
   });
 });
 function show(id,bad){document.getElementById(id).style.display=bad?'block':'none'}
+(function(){var t=document.getElementById('ridea'),c=document.createElement('div');c.style.cssText='font-size:13px;margin-top:4px;color:#4a5a50';t.parentNode.appendChild(c);function u(){var n=t.value.length;c.textContent=n+' / 1000';c.style.color=n>1000?'#b3261e':'#4a5a50'}t.addEventListener('input',u);u()})();
 document.getElementById('rf').addEventListener('submit',function(ev){
   ev.preventDefault();
   var brand=document.getElementById('rbrand').value.trim();
@@ -300,7 +317,13 @@ document.getElementById('rf').addEventListener('submit',function(ev){
   var ok=true;
   show('e-rbrand',!brand);if(!brand)ok=false;
   show('e-ridea',!idea);if(!idea)ok=false;
+  var er0=document.getElementById('rerr');
+  if(brand.length>120){er0.style.display='block';er0.textContent='اسم المتجر أطول من ١٢٠ حرفًا. اختصره.';return}
+  if(idea.length>1000){er0.style.display='block';er0.textContent='فكرة الفيديو أطول من ١٠٠٠ حرف ('+idea.length+'). اختصرها قبل الإرسال.';return}
   if(!ok)return;
+  if(photoPending>0){er0.style.display='block';er0.textContent='انتظر حتى تكتمل معالجة الصور ثم أعد الإرسال.';return}
+  if(photoFailed.length){er0.style.display='block';er0.textContent='بعض الصور لم تُجهَّز. أزلها أو اختر صورًا أخرى قبل الإرسال.';return}
+  er0.style.display='none';
   var btn=document.getElementById('rbtn');btn.disabled=true;btn.textContent='جارٍ إرسال الطلب…';
   var err=document.getElementById('rerr');err.style.display='none';
   var p={kind:'order',device:deviceId(),brand:brand,category:document.getElementById('rcat').value,idea:idea,
@@ -315,7 +338,7 @@ document.getElementById('rf').addEventListener('submit',function(ev){
     document.getElementById('gisbtn').style.display='none';
     var si=document.getElementById('signedin');if(si)si.style.display='none';
     document.getElementById('ccode').textContent=r.code;
-    document.getElementById('ceta').textContent='سنوافيك بالموعد بعد مراجعة الطلب';
+    document.getElementById('ceta').textContent='سنوافيك بالموعد بعد مراجعة الطلب'+(r.dropped?' — تنبيه: لم تُحفظ '+r.dropped+' صورة من صورك. أعد إرسالها مع طلب جديد أو اذكر ذلك لنا.':'');
     document.getElementById('confirm').style.display='block';
     document.getElementById('confirm').scrollIntoView({behavior:'smooth'});
     saveCode(r.code,brand);
