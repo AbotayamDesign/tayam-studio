@@ -92,7 +92,7 @@ details.genbox summary{cursor:pointer;font-weight:700;color:var(--teal);font-siz
 <body>
 <div style="background:#fff3cd;color:#664d03;text-align:center;padding:10px 14px;font-size:14px;font-weight:700">نسخة تجريبية: الموقع قيد الاختبار ولا نستقبل طلبات عملاء حقيقية حاليًا</div>
 <header><div class="wrap"><div class="logo">تيام ستوديو<span>.</span></div>
-<nav><a href="#request">اطلب فيديو</a><a href="#track">تتبع طلبك</a><a href="#myvideos">فيديوهاتي</a></nav></div></header>
+<nav><a href="#request">اطلب فيديو</a><a href="#track">تتبع طلبك</a><a href="#myvideos">فيديوهاتي</a></nav><div id="hdracct" style="position:relative"><button type="button" id="hdrlogin" class="btn" style="padding:7px 16px;font-size:14px">تسجيل الدخول</button><button type="button" id="hdrprof" style="display:none;background:#ffffff22;border:1px solid #ffffff66;color:#fff;border-radius:20px;padding:6px 14px;font:inherit;font-size:13px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></button><div id="hdrmenu" style="display:none;position:absolute;left:0;top:110%;background:#fff;border-radius:12px;box-shadow:0 8px 30px #0003;min-width:170px;z-index:60;overflow:hidden"><a href="#myvideos" data-m>فيديوهاتي</a><a href="#myvideos" data-m>طلباتي</a><a href="#request" data-m>طلب جديد</a><a href="#" id="hdrout">تسجيل الخروج</a></div></div></div></header>
 
 <div class="hero wrap">
   <div class="badge">اطلب فيديو إعلاني لمحلك</div>
@@ -196,7 +196,7 @@ details.genbox summary{cursor:pointer;font-weight:700;color:var(--teal);font-siz
 
 <script>
 var PROXY='https://script.google.com/macros/s/AKfycbw3jj31xL4VH7wYZxImh9C0plzuTQ3jmf0hIJ-qcQoSgGzSK9lzkvUPLWwXW9sB-n3-GA/exec';
-var GIS_CLIENT_ID='225217920456-qoe8nkn3fv20e8sisoiu3ah43rc484o3.apps.googleusercontent.com';
+var GIS_CLIENT_ID='1028008497469-sbqa1uc8hdf9e6rbvv3pdprulnv80et9.apps.googleusercontent.com';
 var ar={'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
 function arNum(s){return String(s).replace(/[0-9]/g,function(d){return ar[d]})}
 
@@ -380,12 +380,73 @@ document.getElementById('tf').addEventListener('submit',function(ev){
 
 (function(){var b=document.getElementById('ccopy');if(!b)return;b.addEventListener('click',function(){
  var el=document.getElementById('ccode'),txt=(el.textContent||'').trim(),m=document.getElementById('ccopymsg');
- function ok(){m.style.color='#1a7f37';m.textContent='تم النسخ. الصقه لاحقًا في خانة تتبع الطلب.';b.textContent='تم النسخ ✓';setTimeout(function(){b.textContent='نسخ الكود'},2500)}
+ var tm;function ok(){clearTimeout(tm);m.style.color='#1a7f37';m.textContent='تم النسخ. الصقه لاحقًا في خانة تتبع الطلب.';b.textContent='تم النسخ ✓';tm=setTimeout(function(){b.textContent='نسخ الكود'},2500)}
  function fb(){try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(t);t.select();var done=document.execCommand&&document.execCommand('copy');document.body.removeChild(t);if(done){ok();return}}catch(e){}
-  m.style.color='#b42318';m.textContent='تعذّر النسخ التلقائي على جهازك. الكود محدَّد، اضغط عليه مطولًا وانسخه: '+txt}
+  b.textContent='نسخ الكود';m.style.color='#b42318';m.textContent='تعذّر النسخ التلقائي على جهازك. الكود محدَّد، اضغط عليه مطولًا وانسخه: '+txt}
  if(!txt){return}
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(ok,fb)}else{fb()}
 })})();
+</script>
+<style>
+#hdracct a{display:block;padding:11px 16px;color:#1b2a30;text-decoration:none;font-size:15px;border-bottom:1px solid #eee}
+#hdracct a:hover{background:#f4f7f8}
+#authm{display:none;position:fixed;inset:0;background:#000a;z-index:100;align-items:center;justify-content:center;padding:16px}
+#authm .box{background:#fff;color:#1b2a30;border-radius:18px;max-width:400px;width:100%;padding:24px;max-height:92vh;overflow:auto}
+#authm h2{margin:0 0 4px;font-size:22px;text-align:center}
+#authm .tabs{display:flex;gap:6px;margin:14px 0}
+#authm .tabs button{flex:1;padding:9px;border:1px solid #d5dde0;background:#fff;border-radius:10px;font:inherit;cursor:pointer}
+#authm .tabs button.on{background:#0f4c5c;color:#fff;border-color:#0f4c5c}
+#authm input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cfd8dc;border-radius:10px;font:inherit;margin:6px 0;direction:ltr;text-align:left}
+#authm .go{width:100%;padding:12px;border:0;border-radius:10px;background:#e8590c;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:6px}
+#authm .sep{text-align:center;color:#78909c;font-size:13px;margin:12px 0}
+#authm .msg{font-size:14px;min-height:20px;margin-top:8px;text-align:center}
+#authm .x{float:left;background:none;border:0;font-size:24px;cursor:pointer;color:#78909c}
+</style>
+<div id="authm" role="dialog" aria-modal="true" aria-label="تسجيل الدخول"><div class="box">
+<button type="button" class="x" id="authx" aria-label="إغلاق">×</button>
+<h2>تيام ستوديو</h2><p style="text-align:center;color:#607d8b;margin:0;font-size:14px">سجّل الدخول لمتابعة طلباتك وفيديوهاتك</p>
+<div class="tabs"><button type="button" id="tabin" class="on">تسجيل الدخول</button><button type="button" id="tabup">إنشاء حساب</button></div>
+<div id="gisbtn3" style="display:flex;justify-content:center"></div><div class="sep">أو بالبريد الإلكتروني</div>
+<form id="authf" autocomplete="on"><input id="aemail" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
+<input id="apass" type="password" placeholder="كلمة المرور (٨ أحرف على الأقل)" autocomplete="current-password" minlength="8" required>
+<button type="submit" class="go" id="ago">دخول</button></form>
+<div style="text-align:center;margin-top:10px"><a href="#" id="areset" style="font-size:13px;color:#0f4c5c">نسيت كلمة المرور؟</a></div>
+<div class="msg" id="amsg" role="status"></div></div></div>
+<script>
+(function(){
+var FB='AIzaSyD-vgPqrsl53Gl2KMlX_tMResOCkoAUrsA',mode='in';
+function $(i){return document.getElementById(i)}
+function msg(t,bad){var m=$('amsg');m.style.color=bad?'#b42318':'#1a7f37';m.textContent=t}
+function open_(){$('authm').style.display='flex';try{google.accounts.id.renderButton($('gisbtn3'),{theme:'outline',size:'large',text:'continue_with',shape:'pill',locale:'ar'})}catch(e){}}
+function close_(){$('authm').style.display='none';msg('')}
+function setMode(m){mode=m;$('tabin').className=m==='in'?'on':'';$('tabup').className=m==='up'?'on':'';$('ago').textContent=m==='in'?'دخول':'إنشاء الحساب';$('apass').autocomplete=m==='in'?'current-password':'new-password';msg('')}
+var E={EMAIL_EXISTS:'هذا البريد مسجّل مسبقًا. سجّل الدخول.',INVALID_LOGIN_CREDENTIALS:'البريد أو كلمة المرور غير صحيحة.',INVALID_PASSWORD:'البريد أو كلمة المرور غير صحيحة.',EMAIL_NOT_FOUND:'البريد أو كلمة المرور غير صحيحة.',INVALID_EMAIL:'صيغة البريد غير صحيحة.',WEAK_PASSWORD:'كلمة المرور ضعيفة. استخدم ٨ أحرف على الأقل.',TOO_MANY_ATTEMPTS_TRY_LATER:'محاولات كثيرة. حاول لاحقًا.',USER_DISABLED:'هذا الحساب موقوف.'};
+function fb(ep,body){return fetch('https://identitytoolkit.googleapis.com/v1/'+ep+'?key='+FB,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(d){if(d.error){var c=String(d.error.message||'').split(' ')[0];var e=new Error(E[c]||'تعذّر إتمام العملية. حاول مرة أخرى.');throw e}return d})}
+function finish(d){
+ idToken=d.idToken;
+ try{var pl=JSON.parse(atob(d.idToken.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));authEmail=pl.email||'';localStorage.setItem('tayam_auth',JSON.stringify({t:d.idToken,exp:pl.exp||0,email:authEmail,rt:d.refreshToken||'',fb:1}))}catch(e){}
+ close_();showSignedIn();loadMyVideos()}
+$('authf').addEventListener('submit',function(ev){ev.preventDefault();var em=$('aemail').value.trim(),pw=$('apass').value;if(pw.length<8){msg('كلمة المرور ٨ أحرف على الأقل',1);return}
+ msg('جارٍ التنفيذ…');
+ if(mode==='up'){fb('accounts:signUp',{email:em,password:pw,returnSecureToken:true}).then(function(d){return fb('accounts:sendOobCode',{requestType:'VERIFY_EMAIL',idToken:d.idToken}).then(function(){$('apass').value='';msg('تم إنشاء الحساب. أرسلنا رابط تأكيد إلى بريدك. اضغط عليه ثم سجّل الدخول.')})}).catch(function(e){msg(e.message,1)})}
+ else{fb('accounts:signInWithPassword',{email:em,password:pw,returnSecureToken:true}).then(function(d){return fb('accounts:lookup',{idToken:d.idToken}).then(function(l){var u=l.users&&l.users[0];if(!u||!u.emailVerified){fb('accounts:sendOobCode',{requestType:'VERIFY_EMAIL',idToken:d.idToken}).catch(function(){});msg('يجب تأكيد البريد أولًا. أعدنا إرسال رابط التأكيد إلى بريدك.',1);return}$('apass').value='';finish(d)})}).catch(function(e){msg(e.message,1)})}
+});
+$('areset').addEventListener('click',function(ev){ev.preventDefault();var em=$('aemail').value.trim();if(!em){msg('اكتب بريدك أولًا',1);return}fb('accounts:sendOobCode',{requestType:'PASSWORD_RESET',email:em}).then(function(){msg('إن كان البريد مسجّلًا فسيصلك رابط إعادة التعيين.')}).catch(function(e){msg(e.message,1)})});
+$('tabin').onclick=function(){setMode('in')};$('tabup').onclick=function(){setMode('up')};
+$('hdrlogin').onclick=open_;$('authx').onclick=close_;$('authm').addEventListener('click',function(e){if(e.target.id==='authm')close_()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close_()});
+$('hdrprof').onclick=function(e){e.stopPropagation();var m=$('hdrmenu');m.style.display=m.style.display==='block'?'none':'block'};
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#hdracct'))$('hdrmenu').style.display='none';if(e.target.hasAttribute&&e.target.hasAttribute('data-m'))$('hdrmenu').style.display='none'});
+$('hdrout').onclick=function(e){e.preventDefault();$('hdrmenu').style.display='none';signOut()};
+function hdr(){var on=!!idToken;$('hdrlogin').style.display=on?'none':'inline-block';$('hdrprof').style.display=on?'inline-block':'none';$('hdrprof').textContent=on?authEmail:''}
+var s1=showSignedIn,s2=showSignedOut;
+showSignedIn=function(){s1();hdr()};showSignedOut=function(){s2();hdr()};
+var gl=onGis;onGis=function(r){gl(r);close_()};
+/* refresh expired firebase session on load */
+var a=null;try{a=JSON.parse(localStorage.getItem('tayam_auth')||'null')}catch(e){}
+if(a&&a.fb&&a.rt&&(a.exp*1000)<=Date.now()+60000){fetch('https://securetoken.googleapis.com/v1/token?key='+FB,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)}).then(function(r){return r.json()}).then(function(d){if(d.id_token){finish({idToken:d.id_token,refreshToken:d.refresh_token})}}).catch(function(){})}
+if(authLoad()){showSignedIn()}else hdr();
+})();
 </script>
 </body>
 </html>
