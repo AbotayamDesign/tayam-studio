@@ -11,7 +11,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px}
-header{background:var(--teal);color:#fff;padding:14px 0;position:sticky;top:0;z-index:5}
+header{background:var(--teal);color:#fff;padding:14px 0;position:sticky;top:0;z-index:5}#hdracct{direction:rtl}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .logo{font-size:26px;font-weight:800;letter-spacing:.5px}
 .logo span{color:#ffb37a}
@@ -92,7 +92,7 @@ details.genbox summary{cursor:pointer;font-weight:700;color:var(--teal);font-siz
 <body>
 <div style="background:#fff3cd;color:#664d03;text-align:center;padding:10px 14px;font-size:14px;font-weight:700">نسخة تجريبية: الموقع قيد الاختبار ولا نستقبل طلبات عملاء حقيقية حاليًا</div>
 <header><div class="wrap"><div class="logo">تيام ستوديو<span>.</span></div>
-<nav><a href="#request">اطلب فيديو</a><a href="#track">تتبع طلبك</a><a href="#myvideos">فيديوهاتي</a></nav><div id="hdracct" style="position:relative"><button type="button" id="hdrlogin" class="btn" style="padding:7px 16px;font-size:14px">تسجيل الدخول</button><button type="button" id="hdrprof" style="display:none;background:#ffffff22;border:1px solid #ffffff66;color:#fff;border-radius:20px;padding:6px 14px;font:inherit;font-size:13px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></button><div id="hdrmenu" style="display:none;position:absolute;left:0;top:110%;background:#fff;border-radius:12px;box-shadow:0 8px 30px #0003;min-width:170px;z-index:60;overflow:hidden"><a href="#myvideos" data-m>فيديوهاتي</a><a href="#myvideos" data-m>طلباتي</a><a href="#request" data-m>طلب جديد</a><a href="#" id="hdrout">تسجيل الخروج</a></div></div></div></header>
+<nav><a href="#request">اطلب فيديو</a><a href="#track">تتبع طلبك</a><a href="#myvideos">فيديوهاتي</a></nav><div id="hdracct" style="position:absolute;top:10px;left:12px"><button type="button" id="hdrlogin" class="btn" style="padding:7px 16px;font-size:14px">تسجيل الدخول</button><button type="button" id="hdrprof" style="display:none;background:#ffffff22;border:1px solid #ffffff66;color:#fff;border-radius:20px;padding:6px 14px;font:inherit;font-size:13px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></button><div id="hdrmenu" style="display:none;position:absolute;left:0;top:110%;background:#fff;border-radius:12px;box-shadow:0 8px 30px #0003;min-width:170px;z-index:60;overflow:hidden"><a href="#myvideos" data-m>فيديوهاتي</a><a href="#myvideos" data-m>طلباتي</a><a href="#request" data-m>طلب جديد</a><a href="#" id="hdrout">تسجيل الخروج</a></div></div></div></header>
 
 <div class="hero wrap">
   <div class="badge">اطلب فيديو إعلاني لمحلك</div>
@@ -106,7 +106,7 @@ details.genbox summary{cursor:pointer;font-weight:700;color:var(--teal);font-siz
   <h2>كيف يعمل؟</h2>
   <p class="sub">ثلاث خطوات فقط</p>
   <div class="steps">
-    <div class="step"><div class="n">١</div><div><h3>املأ نموذج الطلب</h3><p>اسم محلك، ما تبيعه، فكرتك، وصور منتجاتك (اختياري). يمكنك تسجيل الدخول بحساب جوجل لتُربط طلباتك بحسابك.</p></div></div>
+    <div class="step"><div class="n">١</div><div><h3>املأ نموذج الطلب</h3><p>اسم محلك، ما تبيعه، فكرتك، وصور منتجاتك (اختياري). يمكنك تسجيل الدخول بحساب جوجل أو بالبريد الإلكتروني لتُربط طلباتك بحسابك.</p></div></div>
     <div class="step"><div class="n">٢</div><div><h3>احصل على كود الطلب</h3><p>بمجرد تقديم الطلب سيظهر لك كود مثل T-K7M2Q9XR4A ومعه المدة المتوقعة للتنفيذ. احتفظ بالكود جيدًا.</p></div></div>
     <div class="step"><div class="n">٣</div><div><h3>تابع طلبك وحمّل الفيديو من الموقع</h3><p>ارجع في أي وقت إلى صفحة «تتبع طلبك» باستخدام الكود، أو إلى «فيديوهاتي» إن سجّلت الدخول، وحمّل الفيديو فور جاهزيته.</p></div></div>
   </div>
@@ -147,7 +147,6 @@ details.genbox summary{cursor:pointer;font-weight:700;color:var(--teal);font-siz
         <label style="flex:1"><input type="radio" name="rvoice" value="female" checked> صوت ٨ (نسائي)</label>
         <label style="flex:1"><input type="radio" name="rvoice" value="male"> صوت ٧ (رجالي)</label>
       </div></div>
-    <div class="field"><label for="rphone">رقم الهاتف <small>(اختياري - إن احتجنا للتواصل معك بشأن الطلب)</small></label><input type="tel" id="rphone" placeholder="01xxxxxxxxx" dir="rtl"></div>
     <button class="btn" type="submit" id="rbtn">تقديم طلب</button>
     <div class="gen-err" id="rerr"></div>
   </form>
@@ -181,7 +180,7 @@ details.genbox summary{cursor:pointer;font-weight:700;color:var(--teal);font-siz
 
 <section class="wrap" id="myvideos">
   <h2>فيديوهاتي</h2>
-  <p class="sub">سجّل الدخول بحساب جوجل لتطّلع على جميع طلباتك وفيديوهاتك في مكان واحد</p>
+  <p class="sub">سجّل الدخول لتطّلع على جميع طلباتك وفيديوهاتك في مكان واحد</p>
   <div class="card" style="text-align:center">
     <div id="gisbtn2" style="display:flex;justify-content:center"></div>
     <div class="signedin" id="signedin2" style="display:none"></div>
@@ -305,7 +304,6 @@ document.getElementById('rf').addEventListener('submit',function(ev){
   var btn=document.getElementById('rbtn');btn.disabled=true;btn.textContent='جارٍ إرسال الطلب…';
   var err=document.getElementById('rerr');err.style.display='none';
   var p={kind:'order',brand:brand,category:document.getElementById('rcat').value,idea:idea,
-    phone:document.getElementById('rphone').value.trim(),
     length:document.querySelector('input[name=rlength]:checked').value,
     voice:document.querySelector('input[name=rvoice]:checked').value,
     photos:photoData};
@@ -438,7 +436,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close_()});
 $('hdrprof').onclick=function(e){e.stopPropagation();var m=$('hdrmenu');m.style.display=m.style.display==='block'?'none':'block'};
 document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#hdracct'))$('hdrmenu').style.display='none';if(e.target.hasAttribute&&e.target.hasAttribute('data-m'))$('hdrmenu').style.display='none'});
 $('hdrout').onclick=function(e){e.preventDefault();$('hdrmenu').style.display='none';signOut()};
-function hdr(){var on=!!idToken;$('hdrlogin').style.display=on?'none':'inline-block';$('hdrprof').style.display=on?'inline-block':'none';$('hdrprof').textContent=on?authEmail:''}
+function hdr(){var on=!!idToken;$('hdrlogin').style.display=on?'none':'inline-block';$('hdrprof').style.display=on?'inline-block':'none';$('hdrprof').textContent=on?'حسابي':'';$('hdrprof').title=on?authEmail:''}
 var s1=showSignedIn,s2=showSignedOut;
 showSignedIn=function(){s1();hdr()};showSignedOut=function(){s2();hdr()};
 var gl=onGis;onGis=function(r){gl(r);close_()};
