@@ -198,11 +198,12 @@ var GIS_CLIENT_ID='1028008497469-sbqa1uc8hdf9e6rbvv3pdprulnv80et9.apps.googleuse
 var ar={'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
 function arNum(s){return String(s).replace(/[0-9]/g,function(d){return ar[d]})}
 
+function deviceId(){function mk(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a).map(function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}try{var d=localStorage.getItem('tayam_dev');if(!d||!/^[A-Za-z0-9-]{16,64}$/.test(d)){d=mk();localStorage.setItem('tayam_dev',d)}return d}catch(e){window.__dev=window.__dev||mk();return window.__dev}}
 function dlUrl(u){var m=/[?&]id=([A-Za-z0-9_-]+)/.exec(u||'');if(m&&/google\.com/.test(u))return 'https://drive.usercontent.google.com/download?id='+m[1]+'&export=download';return u}
 var curVid='',curCode='';
 function setVideo(u,code){curVid=dlUrl(u);curCode=code;var v=document.getElementById('svid');var mm=/[?&]id=([A-Za-z0-9_-]+)/.exec(u||'');if(mm){var pu='https://drive.google.com/file/d/'+mm[1]+'/preview';if(v.getAttribute('data-src')!==pu){v.setAttribute('data-src',pu);v.src=pu;}}document.getElementById('ssavemsg').textContent=''}
 document.addEventListener('click',function(e){if(e.target&&e.target.id==='ssave'){var m=document.getElementById('ssavemsg');var a=document.createElement('a');a.href=curVid;a.download='tayam-'+curCode+'.mp4';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();m.textContent='بدأ التنزيل. قد يسألك المتصفح عن مكان الحفظ.'}});
-var MSA={kind:'طلب غير معروف',server:'حدثت مشكلة. حاول مرة أخرى.',order:'اسم المتجر مطلوب',cap:'بلغ عدد الطلبات اليوم حدّه الأقصى. حاول غدًا.',status:'هذا الكود غير موجود. تأكد منه وحاول مرة أخرى.',auth:'سجّل الدخول أولًا'};
+var MSA={kind:'طلب غير معروف',server:'حدثت مشكلة. حاول مرة أخرى.',order:'اسم المتجر مطلوب',cap:'بلغ هذا الجهاز الحد اليومي: ٥ طلبات. جرّب غدًا بعد منتصف الليل بتوقيت السعودية.',capall:'بلغ الموقع حدّه اليومي من الطلبات. جرّب غدًا.',status:'هذا الكود غير موجود. تأكد منه وحاول مرة أخرى.',auth:'سجّل الدخول أولًا'};
 function post(p){return fetch(PROXY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)}).then(function(r){return r.json()}).then(function(r){if(r&&r.error){r.message=(r.error==='status'&&p.kind==='status'&&p.code&&String(p.code).length<8)?'اكتب كود الطلب':(MSA[r.error]||r.message)}return r})}
 
 /* ---- sign-in (Google Identity Services) ---- */
@@ -302,7 +303,7 @@ document.getElementById('rf').addEventListener('submit',function(ev){
   if(!ok)return;
   var btn=document.getElementById('rbtn');btn.disabled=true;btn.textContent='جارٍ إرسال الطلب…';
   var err=document.getElementById('rerr');err.style.display='none';
-  var p={kind:'order',brand:brand,category:document.getElementById('rcat').value,idea:idea,
+  var p={kind:'order',device:deviceId(),brand:brand,category:document.getElementById('rcat').value,idea:idea,
     length:document.querySelector('input[name=rlength]:checked').value,
     voice:document.querySelector('input[name=rvoice]:checked').value,
     photos:photoData};
